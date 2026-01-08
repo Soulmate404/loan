@@ -99,9 +99,9 @@ const (
 )
 
 const (
-	RepaySuccess    RepayStatus = "SUCCESS"//成功
-	RepayFailed     RepayStatus = "FAILED"//失败
-	RepayCanceled   RepayStatus = "CANCELED"//取消
-	RepayProcessing RepayStatus = "PROCESSING"//正在处理
-	RepayRefunding  RepayStatus = "REFUNDING"//已退款
+	RepaySuccess    RepayStatus = "SUCCESS"    //成功
+	RepayFailed     RepayStatus = "FAILED"     //失败
+	RepayCanceled   RepayStatus = "CANCELED"   //取消
+	RepayProcessing RepayStatus = "PROCESSING" //正在处理
+	RepayRefunding  RepayStatus = "REFUNDING"  //已退款
 )

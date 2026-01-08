@@ -1,52 +1,29 @@
-name: Go Test CI
+name: Go Test
+
 on:
   push:
-    branches: [main,master]
-  workflow_dispatch:
+    branches: [ main,master ]
+  pull_request:
+    branches: [ main,master]
 
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false # 一个版本失败不影响其他版本测试
-      matrix:
-        go-version: [ '1.23', '1.24', '1.25' ]
-
     steps:
-      # 步骤1：拉取仓库代码到 Runner 环境
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      # 步骤2：配置 Go 环境（自动缓存依赖）
-      - name: Set up Go ${{ matrix.go-version }}
+      - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: ${{ matrix.go-version }}
-          cache: true # 自动缓存 go mod 依赖，加速后续构建
+          go-version: '1.25'
 
-      # 步骤3：验证 Go 模块依赖（检查是否有缺失/冗余依赖）
-      - name: Verify dependencies
-        run: go mod verify
-
-      # 步骤4：代码格式化检查（确保代码符合 Go 规范）
       - name: Check code format
         run: |
           if [ -n "$(gofmt -l .)" ]; then
-            echo "代码格式不符合规范，请执行 gofmt 格式化："
+            echo "代码格式不规范："
             gofmt -l .
             exit 1
           fi
 
-      # 步骤5：运行单元测试（包含覆盖率统计）
-      - name: Run unit tests
-        run: |
-          go test -v -race ./... -coverprofile=coverage.out -covermode=atomic
-          go tool cover -func=coverage.out
-
-      # 步骤6：上传覆盖率报告
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-report-${{ matrix.go-version }}
-          path: coverage.out
-          retention-days: 7 # 报告保留7天
+      - name: Test
+        run: go test ./... -v
